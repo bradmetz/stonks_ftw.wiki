@@ -1,0 +1,34 @@
+# Elasticsearch and old hardware
+
+My current hardware setup consists of my new Dell G5 laptop and my older desktop (Phenom II x6, 16GB ram, lots of storage).  
+
+I got my ELK stack up and running on my old server which has allowed me to learn a bit about the setup and administration of the core ELK stack components.  The main issue I ran into on the old hardware was the lack of support for the SSE 4.2 instruction set.  Trying to debug this was not completely trivial with the default setup of elasticsearch.  I did find this somewhat frustrating to start but it also shows my lack of experience managing services on a linux system in general.  
+
+So for an OS I am running various version of debian/ubuntu derivatives so I am using systemd and systemctl to manage services on both machines.  Elasticsearch by default does not log to journalctl so when I attempted to start my elasticsearch service using `sudo systemctl start elasticsearch.service` found in a number of articles including the one I worked from here : [Helpful Elastic setup link](https://www.elastic.co/guide/en/elasticsearch/reference/7.6/deb.html).
+
+<<add output>>
+
+This failed.  The command to start the service simply tells you that the command failed but does not provide any indication as to why.  I check my `journalctl -xe` but nothing there.    
+
+The key point in the above article that I missed the first time was the fact that elasticsearch logging to journactl needs to be manually enabled as follows:
+`By default the Elasticsearch service doesn’t log information in the systemd journal. To enable journalctl logging, the --quiet option must be removed from the ExecStart command line in the elasticsearch.service file.`
+
+Awesome.  Helpful.  So I changed the setting to actually log what is going on and I discover this:
+<<add in log entry>>
+
+Ok, so from this I now know that my elasticsearch service is not starting because my processor on my old server does not support the SSE4.2 instruction set and this instruction set is required to run the ml (machine learning) modules in elasticsearch.  Well that explains that.  It also explains why the elasticsearch service ran with no issues my laptop (it has an i7 9750H).  So at this point I am not sure how much of a show stopper the lack of the ML functionality will be but I at least know how to get this up and running on the server.  I just need to disable the ml module on elasticsearch by doing the following:
+
+`set xpack.ml.enabled to false in the elasticsearch.yml file`
+[Source](https://www.elastic.co/guide/en/elasticsearch/reference/current/ml-settings.html)
+
+Ok, lets try and start this up again. `sudo systemctl start elasticsearch.service` 
+
+And success... I think.  Quick check with url `http://localhost:9200` 
+
+Response:
+<<add response>> 
+
+And good to go!  So lesson learned, be aware of old hardware and make sure logging is always on by default as you learn new platforms!
+
+
+
