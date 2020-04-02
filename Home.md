@@ -6,4 +6,6 @@ I will be using the wiki largely to express experiences and opinions on the vari
 
 [Elasticsearch and old hardware](https://github.com/bradmetz/stonks_ftw/wiki/Elasticsearch-and-old-hardware) 
 
+[Configuring Elasticsearch for LAN access](https://github.com/bradmetz/stonks_ftw/wiki/Getting-Elasticsearch-server-up-and-running-locally)
+
 
