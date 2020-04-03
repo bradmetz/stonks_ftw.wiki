@@ -8,4 +8,6 @@ I will be using the wiki largely to express experiences and opinions on the vari
 
 [Configuring Elasticsearch for LAN access](https://github.com/bradmetz/stonks_ftw/wiki/Getting-Elasticsearch-server-up-and-running-locally)
 
+[Initial thoughts on python packaging and pip](https://github.com/bradmetz/stonks_ftw/wiki/Initial-thoughts-on-creating-a-python-package-to-install-stonks-with-pip)
+
 
