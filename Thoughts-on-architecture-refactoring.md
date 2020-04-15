@@ -8,11 +8,11 @@ This separation of input, transform, output will also allow for more modular add
 ## General model
 The new proposed model will be very similar to a logstash pipeline in that modules will be broken down into collector, transforms, and outputs.  
 
-Collectors: 
+### Collectors: 
 Currently I have collector code for dividendhistory.org collection of tickers, dividend histories, and weekly reports.  I also have collectors for price history from yahoo using yfinance. 
 
-Transforms:
+### Transforms:
 Although I do not really have any transforms right now, future transforms will include daily ratio calculations (notably dividend yield), buy/sell recommendations, pretty well any other analytic outputs.  
 
-Outputs:
+### Outputs:
 Currently the default output is to write to flat csv in datasets directory structure.  Since my original intent was to backend the project into Elasticstack, I have logstash pipeline configs and an elasticsearch index structure defined.  Other outputs considered will be pandasdataframe for live analysis, redis, kafka, postgres.  
