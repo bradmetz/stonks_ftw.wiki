@@ -12,4 +12,4 @@ I will be using the wiki largely to express experiences and opinions on the vari
 
 [Some issues I ran into running scripts outside my dev environment](https://github.com/bradmetz/stonks_ftw/wiki/Some-issues-I-ran-into-running-scripts-outside-my-dev-environment)
 
-
+[Data record formats](https://github.com/bradmetz/stonks_ftw/wiki/Data-record-formats)
