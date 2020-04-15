@@ -10,4 +10,6 @@ I will be using the wiki largely to express experiences and opinions on the vari
 
 [Initial thoughts on python packaging and pip](https://github.com/bradmetz/stonks_ftw/wiki/Initial-thoughts-on-creating-a-python-package-to-install-stonks-with-pip)
 
+[Some issues I ran into running scripts outside my dev environment](https://github.com/bradmetz/stonks_ftw/wiki/Some-issues-I-ran-into-running-scripts-outside-my-dev-environment)
+
 
