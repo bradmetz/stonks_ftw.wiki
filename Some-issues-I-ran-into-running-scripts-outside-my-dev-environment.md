@@ -22,4 +22,15 @@ Seemed to work.  Tried running my initialize.py script again ... but alas, anoth
 
 Ok now lets try (hopefully) one last time to run initialize.py.... and it successfully runs.  
   
+## Getting lazygit running
+
+First issue run into is missing add-apt package on server.  So install using:
+https://itsfoss.com/add-apt-repository-command-not-found/
+
+`sudo apt-get install software-properties-common
+sudo apt-get update`
+
+Now back to installing lazygit from install instructions on git readme.  
+
+
 
