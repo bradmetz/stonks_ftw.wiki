@@ -19,7 +19,7 @@ Lesson learned:  conf.d directory is fine if you are running a single pipeline l
 
 ### pipelines.yml
 Apparently supporting multiple pipelines in a single logstash process instance is a relatively new feature.  Prior to this feature you would have had to run multiple logstash process instances.  I can understand why the designers may have wanted to do this.  A one-to-one relationship between pipelines and processes makes sure one bad pipeline does not take down everything.  However, then you need to manage all these processes each with their own configs and that seems like a pain.  Enter pipelines.yml.  By default, logstash runs with a single pipeline (main) configured by conf files in conf.d (see above).  However, you can define multiple pipelines by adding entries to the pipelines.yml file indicating where the configs reside as well as a number of other configurations on a per pipeline basis.  This is great because it manages all the sincedb entries for each pipeline and it allows output to multiple indices.  So, to configure my pipelines, I added the following lines to `/etc/logstash/pipelines.yml` file:
-`
+```
 -pipeline.id: stonks_div
   path.config: "<project path>/pipeline/manual_logstash_load_div_history.conf"
   pipeline.workers: 1
@@ -29,5 +29,5 @@ Apparently supporting multiple pipelines in a single logstash process instance i
 -pipeline.id: stonks_weekly
   path.config: "<project path>/pipeline/manual_logstash_load_DH_weekly.conf"
   pipeline.workers: 1
-`
+```
 *** add in note about removing sincedb files during and after testing
