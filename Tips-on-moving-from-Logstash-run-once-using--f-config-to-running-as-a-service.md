@@ -13,7 +13,7 @@ In order to make your configs available, logstash will start by looking in `/etc
 
 Because I don't want the entire dataset reloaded every time the service runs, I took out the `sincedb_path = '/dev/null'` line.  This will force logstash to keep track of changes it has seen for each pipeline and update new records as they are produced.  
 
-Fun fact, this does not work if you are trying to setup multiple pipelines.  What I noticed was all three of my target indices in elasticsearch were receiving the same number of records.  This is strange because the dataset sizes are vastly different.  Upon further review, logstash was populating ALL records into ALL indices.  This resulted in a complete mess.  
+Fun fact, this does not work if you are trying to setup multiple pipelines.  What I noticed was all three of my target indices in elasticsearch were receiving the same number of records.  This is strange because the dataset sizes are vastly different.  Upon further review, logstash was populating ALL records into ALL indices.  This resulted in a complete mess. New fields were being added to existing indices, records were failing on ingest because of type errors and all my indices wound up being useless in the end.  This may be a case for not having automatic index creation enabled in elasticsearch.   
 
 Lesson learned:  conf.d directory is fine if you are running a single pipeline logstash process but if you are running multiple pipelines and you want to do it in a single logstash process instance, this is not the way to do it. 
 
@@ -30,4 +30,7 @@ Apparently supporting multiple pipelines in a single logstash process instance i
   path.config: "<project path>/pipeline/manual_logstash_load_DH_weekly.conf"
   pipeline.workers: 1
 ```
-*** add in note about removing sincedb files during and after testing
+If you had already started the logstash service, it will automatically pickup the updated config and start loading your data.  Once I added the pipelines.yml file, everything seemed to load up great except then I noticed I was missing records from some datasets and some were missing altogether.  The only other issue I could think of after going through the logstash logs was that during my testing a sincedb file had been created and was causing logstash to ignore most of the dataset.  
+### When testing pipelines, be sure to wipe your sincedb files before you start your prod service
+Going through the logstash logs I was able to find where the .sincedb files were stored.  As an experiment, I stopped my logstash service, cleared my messed up elasticsearch indices, removed the .sincedb files there generated on one of my previous tests, then restarted my logstash service.  My hope was that this would fix my issues with my dataset in elasticsearch and complete my exercise in getting logstash to continually update my elasticsearch index as I grab my daily updates.  
+I started up my logstash service and waited a few minutes.  Went and checked in kibana to see if things were populating properly and success!   
