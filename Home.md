@@ -15,3 +15,5 @@ I will be using the wiki largely to express experiences and opinions on the vari
 [Data record formats](https://github.com/bradmetz/stonks_ftw/wiki/Data-record-formats)
 
 [Thoughts on architecture refactoring](https://github.com/bradmetz/stonks_ftw/wiki/Thoughts-on-architecture-refactoring)
+
+[Thoughts on moving from -f to logstash service](https://github.com/bradmetz/stonks_ftw/wiki/Tips-on-moving-from-Logstash-run-once-using--f-config-to-running-as-a-service)
