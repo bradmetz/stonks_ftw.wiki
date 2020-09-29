@@ -7,6 +7,10 @@
 * uses the Pandas DataFrame as the base data structure for analytic workflows
 * facilitate creation of new flows through interactive CLI
 
+## Coding Guidelines
+* keep return types consistent (dont return a DataFrame on success and int on failure ... its a pain to handle.  on error just return an empty DataFrame)
+* use SUCCESS and FAILURE codes for output modules to indicate status since there is no return object
+
 # Overview
 The new stonks architecture is broken down into 5 core components with 1 support component which can be used to create analytic workflows, data processing pipelines, and visualizations.  The goal is to be able to easily add new capabilities to the core components so they are instantly available for use.  
 
